@@ -1,0 +1,124 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+/*
+ * LabMonitor design system — derived from the approved Stitch
+ * "Telemetry Logic System" spec. Dark, zero-radius, instrument-grade.
+ * All colors are semantic tokens. Never hardcode colors in components.
+ */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-surface: var(--surface);
+  --color-surface-lowest: var(--surface-lowest);
+  --color-surface-low: var(--surface-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-high: var(--surface-high);
+  --color-surface-highest: var(--surface-highest);
+
+  --color-muted: var(--surface-container);
+  --color-muted-foreground: var(--foreground-variant);
+  --color-foreground-variant: var(--foreground-variant);
+  --color-outline: var(--outline);
+  --color-outline-strong: var(--outline-strong);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-online: var(--online);
+  --color-danger: var(--danger);
+  --color-danger-strong: var(--danger-strong);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-warning: var(--warning);
+  --color-offline: var(--offline);
+
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-none: 0px;
+}
+
+:root {
+  --background: oklch(0.18 0.019 265);
+  --foreground: oklch(0.9 0.012 275);
+  --foreground-variant: oklch(0.72 0.02 165);
+
+  --surface: oklch(0.18 0.019 265);
+  --surface-lowest: oklch(0.14 0.017 265);
+  --surface-low: oklch(0.22 0.018 265);
+  --surface-container: oklch(0.235 0.018 265);
+  --surface-high: oklch(0.28 0.017 265);
+  --surface-highest: oklch(0.32 0.016 265);
+
+  --outline: oklch(0.32 0.016 265);
+  --outline-strong: oklch(0.42 0.02 260);
+
+  --primary: oklch(0.83 0.15 163);
+  --primary-foreground: oklch(0.22 0.06 163);
+  --secondary: oklch(0.81 0.09 235);
+  --secondary-foreground: oklch(0.25 0.07 235);
+
+  --online: oklch(0.83 0.15 163);
+  --danger: oklch(0.79 0.1 20);
+  --danger-strong: oklch(0.58 0.21 27);
+  --danger-foreground: oklch(0.95 0.03 20);
+  --warning: oklch(0.79 0.15 78);
+  --offline: oklch(0.62 0.02 260);
+}
+
+@utility panel {
+  background-color: var(--surface-low);
+  border: 1px solid var(--outline);
+}
+
+@utility panel-inset {
+  background-color: var(--surface-lowest);
+  border: 1px solid var(--outline);
+}
+
+@utility label-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@layer base {
+  * {
+    border-color: var(--outline);
+    border-radius: 0;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--surface-lowest);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--surface-lowest);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--outline-strong);
+  }
+}
